@@ -28,7 +28,7 @@ export class TennisGame1 implements TennisGame {
     let score: string = '';
     let tempScore: number = 0;
     if (this.player1PointsWon === this.player2PointsWon) {
-      score = this.whenEqual(score);
+      score = this.whenEqual();
     }
     else if (this.player1PointsWon >= 4 || this.player2PointsWon >= 4) {
       const minusResult: number = this.player1PointsWon - this.player2PointsWon;
@@ -47,22 +47,10 @@ export class TennisGame1 implements TennisGame {
     return score;
   }
 
-  private whenEqual(score: string) {
-    switch (this.player1PointsWon) {
-      case 0:
-        score = this.scoreLookup[0] + '-All';
-        break;
-      case 1:
-        score = this.scoreLookup[1] + '-All';
-        break;
-      case 2:
-        score = this.scoreLookup[2] + '-All';
-        break;
-      default:
-        score = 'Deuce';
-        break;
-
+  private whenEqual() {
+    if(this.player1PointsWon > 2) {
+      return 'Deuce';
     }
-    return score;
+    return this.scoreLookup[this.player1PointsWon] + '-All';
   }
 }
