@@ -1,8 +1,8 @@
 import { TennisGame } from './TennisGame';
 
 export class TennisGame1 implements TennisGame {
-  private m_score1: number = 0;
-  private m_score2: number = 0;
+  private player1PointsWon: number = 0;
+  private player2PointsWon: number = 0;
   private player1Name: string;
   private player2Name: string;
 
@@ -13,16 +13,16 @@ export class TennisGame1 implements TennisGame {
 
   wonPoint(playerName: string): void {
     if (playerName === 'player1')
-      this.m_score1 += 1;
+      this.player1PointsWon += 1;
     else
-      this.m_score2 += 1;
+      this.player2PointsWon += 1;
   }
 
   getScore(): string {
     let score: string = '';
     let tempScore: number = 0;
-    if (this.m_score1 === this.m_score2) {
-      switch (this.m_score1) {
+    if (this.player1PointsWon === this.player2PointsWon) {
+      switch (this.player1PointsWon) {
         case 0:
           score = 'Love-All';
           break;
@@ -38,8 +38,8 @@ export class TennisGame1 implements TennisGame {
 
       }
     }
-    else if (this.m_score1 >= 4 || this.m_score2 >= 4) {
-      const minusResult: number = this.m_score1 - this.m_score2;
+    else if (this.player1PointsWon >= 4 || this.player2PointsWon >= 4) {
+      const minusResult: number = this.player1PointsWon - this.player2PointsWon;
       if (minusResult === 1) score = 'Advantage player1';
       else if (minusResult === -1) score = 'Advantage player2';
       else if (minusResult >= 2) score = 'Win for player1';
@@ -47,8 +47,8 @@ export class TennisGame1 implements TennisGame {
     }
     else {
       for (let i = 1; i < 3; i++) {
-        if (i === 1) tempScore = this.m_score1;
-        else { score += '-'; tempScore = this.m_score2; }
+        if (i === 1) tempScore = this.player1PointsWon;
+        else { score += '-'; tempScore = this.player2PointsWon; }
         switch (tempScore) {
           case 0:
             score += 'Love';
